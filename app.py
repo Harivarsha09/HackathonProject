@@ -3,9 +3,7 @@ import json
 import time
 from transformers import pipeline
 
-# -------------------------------
-# Hugging Face Token
-# -------------------------------
+
 hf_token = st.secrets.get("HUGGINGFACE_API_KEY", "")
 
 @st.cache_resource(show_spinner=False)
@@ -18,24 +16,18 @@ def load_model():
 
 generator = load_model()
 
-# -------------------------------
-# Page config
-# -------------------------------
+
 st.set_page_config(
     page_title="AI Travel Planner",
     page_icon="🌍",
     layout="wide"
 )
 
-# -------------------------------
-# Session state
-# -------------------------------
+
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
-# -------------------------------
-# User storage
-# -------------------------------
+
 def load_users():
     try:
         with open("users.json", "r") as f:
@@ -49,9 +41,7 @@ def save_users(users):
 
 users = load_users()
 
-# -------------------------------
-# Login Page
-# -------------------------------
+
 def login_page():
     st.title("🔐 Login / Register")
 
@@ -82,9 +72,7 @@ def login_page():
                 save_users(users)
                 st.success("Account created! Login now.")
 
-# -------------------------------
-# AI Generator
-# -------------------------------
+
 def generate_itinerary(place, days, budget, interests):
     prompt = f"""
 Create a detailed {days}-day travel itinerary for {place}.
@@ -108,9 +96,7 @@ Include:
 
     return response[0]["generated_text"]
 
-# -------------------------------
-# Travel Planner Page
-# -------------------------------
+
 def travel_planner():
     st.sidebar.button(
         "🚪 Logout",
@@ -146,9 +132,7 @@ def travel_planner():
         st.success("Your AI itinerary is ready!")
         st.markdown(itinerary.replace("\n", "  \n"))
 
-# -------------------------------
-# App Router
-# -------------------------------
+
 if st.session_state.logged_in:
     travel_planner()
 else:
