@@ -3,7 +3,6 @@ import json
 import time
 from transformers import pipeline
 
-
 hf_token = st.secrets.get("HUGGINGFACE_API_KEY", "")
 
 @st.cache_resource(show_spinner=False)
@@ -16,17 +15,14 @@ def load_model():
 
 generator = load_model()
 
-
 st.set_page_config(
     page_title="AI Travel Planner",
     page_icon="🌍",
     layout="wide"
 )
 
-
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
-
 
 def load_users():
     try:
@@ -40,7 +36,6 @@ def save_users(users):
         json.dump(users, f, indent=4)
 
 users = load_users()
-
 
 def login_page():
     st.title("🔐 Login / Register")
@@ -72,7 +67,6 @@ def login_page():
                 save_users(users)
                 st.success("Account created! Login now.")
 
-
 def generate_itinerary(place, days, budget, interests):
     prompt = f"""
 Create a detailed {days}-day travel itinerary for {place}.
@@ -95,7 +89,6 @@ Include:
     )
 
     return response[0]["generated_text"]
-
 
 def travel_planner():
     st.sidebar.button(
